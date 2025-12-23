@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Health Awareness Reporting</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+        h2 {
+            color: darkgreen;
+        }
+        input, button {
+            padding: 8px;
+            margin: 5px 0;
+            width: 250px;
+        }
+        table {
+            border-collapse: collapse;
+            margin-top: 20px;
+            width: 100%;
+        }
+        table, th, td {
+            border: 1px solid black;
+            padding: 8px;
+        }
+        th {
+            background-color: lightgreen;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Health Problem Reporting System</h2>
+
+    <label>Health Problem:</label><br>
+    <input type="text" id="problem" placeholder="Fever / Mosquito Issue"><br>
+
+    <label>Location:</label><br>
+    <input type="text" id="location" placeholder="Area / Village"><br>
+
+    <button onclick="submitReport()">Submit Report</button>
+
+    <h2>Reported Health Issues (For Health Workers)</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Problem</th>
+                <th>Location</th>
+            </tr>
+        </thead>
+        <tbody id="reportTable"></tbody>
+    </table>
+
+    <script>
+        let reports = JSON.parse(localStorage.getItem("reports")) || [];
+
+        function submitReport() {
+            let problem = document.getElementById("problem").value;
+            let location = document.getElementById("location").value;
+
+            if (problem === "" || location === "") {
+                alert("Please fill all fields");
+                return;
+            }
+
+            let report = {
+                id: reports.length + 1,
+                problem: problem,
+                location: location
+            };
+
+            reports.push(report);
+            localStorage.setItem("reports", JSON.stringify(reports));
+
+            document.getElementById("problem").value = "";
+            document.getElementById("location").value = "";
+
+            displayReports();
+        }
+
+        function displayReports() {
+            let table = document.getElementById("reportTable");
+            table.innerHTML = "";
+
+            reports.forEach(r => {
+                table.innerHTML += `
+                    <tr>
+                        <td>${r.id}</td>
+                        <td>${r.problem}</td>
+                        <td>${r.location}</td>
+                    </tr>
+                `;
+            });
+        }
+
+        displayReports();
+    </script>
+
+</body>
+</html>
